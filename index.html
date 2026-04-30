@@ -1,13 +1,348 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./src/main.jsx"></script>
-  </body>
-</html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Games | Unblocked Archives</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        }
+        body {
+            @apply bg-[#0a0a0a] text-white antialiased;
+        }
+        .brutalist-border {
+            @apply border border-[#2a2a2a];
+        }
+        .neon-accent {
+            color: #baff00;
+        }
+        .neon-bg {
+            background-color: #baff00;
+        }
+        .neon-border {
+            border-color: #baff00;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#baff00] selection:text-black">
 
+    <div id="app">
+        <!-- Header -->
+        <header class="sticky top-0 z-40 border-b border-[#2a2a2a] bg-[#0a0a0a]/80 backdrop-blur-xl">
+            <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 neon-bg flex items-center justify-center rounded-sm rotate-3">
+                        <i data-lucide="gamepad-2" class="text-black w-6 h-6 -rotate-3"></i>
+                    </div>
+                    <h1 class="text-2xl font-black tracking-tighter uppercase italic font-display">
+                        Nova<span class="neon-accent">Games</span>
+                    </h1>
+                </div>
+
+                <div class="flex-1 max-w-xl relative hidden md:block">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 w-5 h-5"></i>
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        placeholder="SEARCH THE GRID..."
+                        class="w-full bg-[#141414] border border-[#2a2a2a] pl-12 pr-4 py-3 text-sm focus:outline-none focus:neon-border transition-colors font-mono uppercase tracking-widest placeholder:text-neutral-600"
+                    >
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="p-2 hover:neon-bg hover:text-black transition-colors brutalist-border border-transparent">
+                        <i data-lucide="monitor" class="w-5 h-5"></i>
+                    </button>
+                    <button class="p-2 hover:neon-bg hover:text-black transition-colors brutalist-border border-transparent">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categories bar -->
+            <div class="border-t border-[#2a2a2a] bg-[#0a0a0a]">
+                <div id="category-list" class="max-w-7xl mx-auto px-4 flex items-center gap-4 overflow-x-auto no-scrollbar py-3">
+                    <div class="flex items-center gap-2 pr-4 border-r border-[#2a2a2a] text-neutral-500">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span class="text-[10px] font-mono uppercase tracking-widest">Filter</span>
+                    </div>
+                    <!-- Categories will be injected here -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 py-12">
+            <!-- Featured Banner -->
+            <section id="featured-banner" class="mb-16 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center brutalist-border p-8 lg:p-12 relative overflow-hidden bg-[#0c0c0c]">
+                    <div class="absolute top-0 right-0 w-64 h-64 neon-bg blur-[120px] opacity-10 pointer-events-none"></div>
+                    
+                    <div class="lg:col-span-7 z-10">
+                        <div class="flex items-center gap-2 mb-6">
+                            <span class="neon-bg text-black px-2 py-0.5 text-[10px] font-black uppercase tracking-tighter">Featured Alpha</span>
+                            <span class="text-neutral-500 font-mono text-[10px] tracking-widest">STABLE_v1.0.0</span>
+                        </div>
+                        <h2 class="text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.85] mb-8 font-display">
+                            Retro<br />Revival
+                        </h2>
+                        <p class="text-neutral-400 text-lg max-w-lg mb-10 leading-relaxed font-medium">
+                            Experience the golden era of browser gaming. Pure performance, zero interruptions, fully unblocked.
+                        </p>
+                        <div class="flex gap-4">
+                            <button onclick="document.getElementById('grid-start').scrollIntoView({behavior:'smooth'})" class="neon-bg text-black px-8 py-4 font-black uppercase italic tracking-tighter hover:bg-white transition-colors">
+                                Explore Vault
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="aspect-square bg-[#141414] brutalist-border p-6 flex flex-col justify-between hover:neon-border transition-colors cursor-pointer">
+                            <i data-lucide="trophy" class="w-8 h-8 neon-accent"></i>
+                            <div>
+                                <h3 class="font-black uppercase tracking-tighter italic">Top Rated</h3>
+                                <p class="text-[10px] text-neutral-500 font-mono">24H_STATS</p>
+                            </div>
+                        </div>
+                        <div class="aspect-square bg-[#141414] brutalist-border p-6 flex flex-col justify-between hover:neon-border transition-colors cursor-pointer">
+                            <i data-lucide="zap" class="w-8 h-8 neon-accent"></i>
+                            <div>
+                                <h3 class="font-black uppercase tracking-tighter italic">Instant Play</h3>
+                                <p class="text-[10px] text-neutral-500 font-mono">PLUG_N_PLAY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="grid-start"></div>
+
+            <!-- Game Grid Section -->
+            <section>
+                <div class="flex items-end justify-between mb-8 border-b border-[#2a2a2a] pb-6">
+                    <div>
+                        <h2 id="section-title" class="text-4xl font-black tracking-tighter uppercase italic font-display">
+                            All <span class="text-neutral-800">Archives</span>
+                        </h2>
+                        <p id="stats-counter" class="font-mono text-[10px] text-neutral-500 uppercase tracking-widest mt-2">
+                            SCANNING_GRID...
+                        </p>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-1">
+                        <div class="w-2 h-2 rounded-full neon-bg animate-pulse"></div>
+                        <span class="font-mono text-[10px] text-neutral-500 uppercase tracking-widest">System_Live</span>
+                    </div>
+                </div>
+
+                <div id="game-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
+                    <!-- Games will be injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-[#2a2a2a] py-20 mt-20">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 neon-bg flex items-center justify-center rounded-sm rotate-3">
+                            <i data-lucide="gamepad-2" class="text-black w-5 h-5 -rotate-3"></i>
+                        </div>
+                        <h1 class="text-xl font-black tracking-tighter uppercase italic font-display">
+                            Nova<span class="neon-accent">Games</span>
+                        </h1>
+                    </div>
+                    <p class="text-neutral-500 max-w-sm mb-8 leading-relaxed">
+                        Curating the void's most addictive digital assets. Performance optimized for distraction-free exploration.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-[10px] neon-accent uppercase tracking-[0.3em] mb-6">Nav_Structure</h4>
+                    <ul class="space-y-3 font-medium text-neutral-400">
+                        <li>Archives</li>
+                        <li>Top Performers</li>
+                        <li>System Updates</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-mono text-[10px] neon-accent uppercase tracking-[0.3em] mb-6">Security</h4>
+                    <p class="text-neutral-500 text-sm">Deployment: High Stability<br>Status: Unblocked</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 mt-20 pt-8 border-t border-[#2a2a2a] flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest">
+                    © 2026 NOVA_GAMES_CORP.
+                </p>
+                <div class="flex items-center gap-4 text-neutral-800 font-mono text-[8px] uppercase tracking-[0.4em]">
+                    <span>DEPLOYED_TO_GITHUB</span>
+                    <span>ENCRYPTED_GRID</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="fixed inset-0 z-50 flex flex-col bg-black hidden">
+        <header class="h-14 border-b border-[#2a2a2a] bg-[#0a0a0a] flex items-center justify-between px-4">
+            <div class="flex items-center gap-4">
+                <button onclick="closeGame()" class="flex items-center gap-2 text-neutral-400 hover:text-white font-mono text-[10px] uppercase tracking-widest transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    Back_To_Archives
+                </button>
+                <div class="w-[1px] h-4 bg-[#2a2a2a]"></div>
+                <h3 id="modal-title" class="font-black uppercase tracking-tighter italic text-sm"></h3>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFullscreen()" class="p-2 text-neutral-400 hover:text-white"><i data-lucide="maximize-2" class="w-5 h-5"></i></button>
+                <button onclick="closeGame()" class="p-2 text-neutral-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+        </header>
+        <div class="flex-1 relative bg-black flex items-center justify-center p-4 md:p-8" id="iframe-container">
+            <div class="relative w-full max-w-4xl aspect-[16/9] bg-[#141414] brutalist-border shadow-2xl transition-all duration-500" id="game-frame-wrapper">
+                <iframe id="game-iframe" class="w-full h-full border-0" allow="autoplay; fullscreen; pointer-lock"></iframe>
+                <div class="absolute -top-[1px] -left-[1px] w-4 h-4 border-t-2 border-l-2 neon-border"></div>
+                <div class="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b-2 border-r-2 neon-border"></div>
+            </div>
+        </div>
+        <footer class="bg-[#0a0a0a] border-t border-[#2a2a2a] p-6" id="modal-footer">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between gap-6">
+                <div>
+                   <p id="modal-desc" class="text-neutral-400 text-sm max-w-md font-medium"></p>
+                </div>
+                <button class="neon-bg text-black font-black uppercase italic tracking-tighter px-8 py-3 transition-all hover:bg-white text-sm">
+                    Play Fullscreen
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const games = [
+            { id: "2048", title: "2048", description: "Merge tiles to reach 2048!", url: "https://gabrielecirulli.github.io/2048/", category: "Puzzle", thumbnail: "https://gabrielecirulli.github.io/2048/meta/apple-touch-icon.png" },
+            { id: "hextris", title: "Hextris", description: "Fast-paced hexagon puzzle game.", url: "https://hextris.github.io/hextris/", category: "Puzzle", thumbnail: "https://hextris.io/images/hextris_logo.png" },
+            { id: "clumsy-bird", title: "Clumsy Bird", description: "Guide the bird through pipes.", url: "https://ellisonleao.github.io/clumsy-bird/", category: "Arcade", thumbnail: "https://ellisonleao.github.io/clumsy-bird/img/bg.png" },
+            { id: "pacman", title: "Pac-Man", description: "Classic arcade dot-eating fun.", url: "https://macek.github.io/google_pacman/", category: "Retro", thumbnail: "https://upload.wikimedia.org/wikipedia/en/5/59/Pac-man.png" },
+            { id: "snake", title: "Snake", description: "The legendary Nokia game.", url: "https://playsnake.org/", category: "Retro", thumbnail: "https://playsnake.org/favicon.ico" },
+            { id: "tower", title: "Tower", description: "Stack blocks to the sky.", url: "https://claus.github.io/tower/", category: "Strategy", thumbnail: "https://claus.github.io/tower/images/title.png" }
+        ];
+
+        let currentCategory = 'All';
+        let searchQuery = '';
+
+        function renderCategories() {
+            const list = document.getElementById('category-list');
+            const cats = ['All', 'Puzzle', 'Action', 'Arcade', 'Retro', 'Strategy'];
+            
+            // Clear existing but keep the header
+            const header = list.firstElementChild.outerHTML;
+            list.innerHTML = header;
+
+            cats.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest transition-all whitespace-nowrap brutalist-border ${currentCategory === cat ? 'neon-bg text-black font-bold' : 'text-neutral-500 hover:text-white'}`;
+                btn.innerText = cat;
+                btn.onclick = () => { currentCategory = cat; renderGames(); renderCategories(); };
+                list.appendChild(btn);
+            });
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('game-grid');
+            const filtered = games.filter(g => {
+                const matchesSearch = g.title.toLowerCase().includes(searchQuery.toLocaleLowerCase()) || g.description.toLowerCase().includes(searchQuery.toLowerCase());
+                const matchesCat = currentCategory === 'All' || g.category === currentCategory;
+                return matchesSearch && matchesCat;
+            });
+
+            document.getElementById('stats-counter').innerText = `FOUND: ${filtered.length} MODULES_AVAILABLE`;
+            document.getElementById('section-title').innerHTML = `${currentCategory} <span class="text-neutral-800">Archives</span>`;
+            
+            grid.innerHTML = '';
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-32 text-center brutalist-border border-dashed"><p class="font-mono text-neutral-600 uppercase tracking-widest">Zero_Matches_In_Grid</p></div>`;
+                return;
+            }
+
+            filtered.forEach(game => {
+                const card = document.createElement('div');
+                card.className = "group cursor-pointer";
+                card.onclick = () => openGame(game);
+                card.innerHTML = `
+                    <div class="relative aspect-video bg-[#141414] brutalist-border mb-4 overflow-hidden group-hover:neon-border transition-colors">
+                        <img src="${game.thumbnail}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" referrerpolicy="no-referrer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute top-2 right-2"><span class="bg-black/80 text-white px-2 py-0.5 text-[8px] font-mono uppercase border border-white/10">${game.category}</span></div>
+                    </div>
+                    <div class="flex items-start justify-between">
+                        <h3 class="font-black uppercase tracking-tighter italic text-lg group-hover:neon-accent transition-colors">${game.title}</h3>
+                        <span class="font-mono text-[10px] text-neutral-800">/01</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openGame(game) {
+            document.getElementById('game-modal').classList.remove('hidden');
+            document.getElementById('game-iframe').src = game.url;
+            document.getElementById('modal-title').innerText = game.title;
+            document.getElementById('modal-desc').innerText = game.description;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGame() {
+            document.getElementById('game-modal').classList.add('hidden');
+            document.getElementById('game-iframe').src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        let isFull = false;
+        function toggleFullscreen() {
+            const wrapper = document.getElementById('game-frame-wrapper');
+            const footer = document.getElementById('modal-footer');
+            isFull = !isFull;
+            if(isFull) {
+                wrapper.className = "w-full h-full brutalist-border shadow-2xl transition-all duration-500";
+                footer.classList.add('hidden');
+            } else {
+                wrapper.className = "relative w-full max-w-4xl aspect-[16/9] bg-[#141414] brutalist-border shadow-2xl transition-all duration-500";
+                footer.classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('search-input').oninput = (e) => {
+            searchQuery = e.target.value;
+            renderGames();
+        };
+
+        // Initialize
+        renderCategories();
+        renderGames();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
